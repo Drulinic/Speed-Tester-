@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Speed Tester</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+            <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"></path>
+          </svg>
+        </div>
+        <span class="brand-name">Typing Speed Tester</span>
+      </div>
+      <div class="header-badge">WPM &amp; Accuracy Practice</div>
+    </header>
+
+    <main class="main-content">
+      <section id="home-section" class="card home-card active" aria-labelledby="home-title">
+        <div class="pill-tag">Test Your Speed</div>
+        <h1 id="home-title" class="hero-title">Typing Speed Tester</h1>
+        <p class="hero-description">
+          Measure how fast and accurately you type. Choose a time limit, start typing the
+          displayed paragraph, and get instant feedback on your Words Per Minute (WPM)
+          and accuracy.
+        </p>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-number">1</span>
+            <h3>Pick a Duration</h3>
+            <p>Select 30, 60, or 120 seconds before you begin.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">2</span>
+            <h3>Type the Paragraph</h3>
+            <p>The timer starts automatically on your first keystroke.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">3</span>
+            <h3>View Your Results</h3>
+            <p>See your final WPM, accuracy, and character breakdown.</p>
+          </div>
+        </div>
+
+        <div class="home-duration-box">
+          <span class="duration-label">Select Test Duration:</span>
+          <div class="duration-group" role="group" aria-label="Test duration">
+            <button type="button" class="duration-btn" data-duration="30">30s</button>
+            <button type="button" class="duration-btn active" data-duration="60">60s</button>
+            <button type="button" class="duration-btn" data-duration="120">120s</button>
+          </div>
+        </div>
+
+        <button type="button" id="start-test-btn" class="btn btn-primary btn-lg">
+          Start Test
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </button>
+      </section>
+
+      <section id="test-section" class="test-layout" aria-label="Typing Test">
+        <div class="card stats-bar">
+          <div class="stats-grid">
+            <div class="stat-box stat-timer">
+              <span class="stat-label">Time Left</span>
+              <span id="timer-display" class="stat-value">60s</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Live WPM</span>
+              <span id="live-wpm" class="stat-value">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Accuracy</span>
+              <span id="live-accuracy" class="stat-value">100%</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Characters</span>
+              <span id="live-chars" class="stat-value">0</span>
+            </div>
+          </div>
+
+          <div class="test-controls">
+            <div class="duration-group compact" role="group" aria-label="Change test duration">
+              <button type="button" class="duration-btn" data-duration="30">30s</button>
+              <button type="button" class="duration-btn active" data-duration="60">60s</button>
+              <button type="button" class="duration-btn" data-duration="120">120s</button>
+            </div>
+            <button type="button" id="restart-test-btn" class="btn btn-secondary">
+              New Paragraph
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div class="card paragraph-card">
+          <div class="card-header-row">
+            <span class="section-label">Paragraph to Type</span>
+            <span id="test-status-hint" class="status-hint">Start typing below to begin the timer</span>
+          </div>
+          <div id="paragraph-display" class="paragraph-display" aria-live="off"></div>
+        </div>
+
+        <div class="card input-card">
+          <label for="typing-input" class="section-label">Your Typing Input</label>
+          <textarea id="typing-input" class="typing-input" rows="4" placeholder="Click here and start typing the paragraph above..." spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+          <div class="input-footer">
+            <span class="tip-text">Tip: Green = correct, Red = incorrect. Backspace is allowed.</span>
+            <button type="button" id="back-home-btn" class="btn-link">Back to Home</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="results-section" class="card results-card" aria-labelledby="results-title">
+        <div class="results-header">
+          <div class="pill-tag success">Test Complete</div>
+          <h2 id="results-title" class="results-title">Your Typing Results</h2>
+          <p class="results-subtitle">Here is a full breakdown of your speed and accuracy.</p>
+        </div>
+
+        <div class="results-primary-grid">
+          <div class="result-highlight primary">
+            <span class="result-label">Words Per Minute (WPM)</span>
+            <span id="result-wpm" class="result-big-value">0</span>
+          </div>
+          <div class="result-highlight accent">
+            <span class="result-label">Accuracy</span>
+            <span id="result-accuracy" class="result-big-value">0%</span>
+          </div>
+        </div>
+
+        <div class="results-details-grid">
+          <div class="detail-box">
+            <span class="detail-label">Correct Characters</span>
+            <span id="result-correct" class="detail-value green">0</span>
+          </div>
+          <div class="detail-box">
+            <span class="detail-label">Incorrect Characters</span>
+            <span id="result-incorrect" class="detail-value red">0</span>
+          </div>
+          <div class="detail-box">
+            <span class="detail-label">Total Characters Typed</span>
+            <span id="result-total" class="detail-value">0</span>
+          </div>
+          <div class="detail-box">
+            <span class="detail-label">Time Completed</span>
+            <span id="result-time" class="detail-value">0s</span>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button type="button" id="try-again-btn" class="btn btn-primary btn-lg">
+            Try Again
+          </button>
+          <button type="button" id="results-home-btn" class="btn btn-secondary btn-lg">
+            Back to Home
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built with HTML5, CSS3 &amp; Vanilla JavaScript</p>
+    </footer>
+  </div>
+
+  <script src="script.js" defer></script>
+
+
+</body></html>
